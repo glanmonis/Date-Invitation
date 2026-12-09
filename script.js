@@ -336,7 +336,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 selectedVibe =
                     item.dataset.food;
 
-                selectedPlace = "Location to be decided";
+                selectedPlace = "Location will be surprised";
 
                 localStorage.setItem(
                     "selectedVibe",
