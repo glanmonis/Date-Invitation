@@ -309,100 +309,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
-
-    // ========================================
-    // SCREEN 5 - LOCATION SELECTION
-    // ========================================
-
-    document.querySelectorAll(
-        "#screen-5 .location-item"
-    ).forEach(item => {
-
-        item.addEventListener(
-            "click",
-            () => {
-
-                selectedPlace =
-                    item.dataset.location;
-
-                localStorage.setItem(
-                    "selectedPlace",
-                    selectedPlace
-                );
-
-                const nextScreen =
-                    item.dataset.next || "screen-6";
-
-                switchScreen(nextScreen);
-
-            }
-        );
-
-    });
-
-
-    // ========================================
-    // CUSTOM LOCATION
-    // ========================================
-
-    customPlaceInput.addEventListener(
-        "input",
-        () => {
-
-            if (
-                customPlaceInput.value.trim() !== ""
-            ) {
-
-                customLocationBtn.classList.add(
-                    "show"
-                );
-
-            } else {
-
-                customLocationBtn.classList.remove(
-                    "show"
-                );
-
-            }
-
-        }
-    );
-
-
-    customLocationBtn.addEventListener(
-        "click",
-        () => {
-
-            const customLocation =
-                customPlaceInput.value.trim();
-
-
-            if (customLocation === "") {
-
-                alert(
-                    "Please enter a place 📍"
-                );
-
-                return;
-            }
-
-
-            selectedPlace =
-                customLocation;
-
-
-            localStorage.setItem(
-                "selectedPlace",
-                selectedPlace
-            );
-
-
-            switchScreen("screen-6");
-
-        }
-    );
-
-
     // ========================================
     // SCREEN 4 - DATE STYLE SELECTION
     // ========================================
@@ -430,25 +336,22 @@ document.addEventListener("DOMContentLoaded", () => {
                 selectedVibe =
                     item.dataset.food;
 
-                document.querySelectorAll(
-                    "#screen-5 .location-item"
-                ).forEach(location => {
-                    const matchingVibes =
-                        location.dataset.vibes.split(",");
-
-                    location.hidden =
-                        !matchingVibes.includes(selectedVibe);
-                });
-
-                document.getElementById("location-prompt").textContent =
-                    `Places for a ${selectedVibe.toLowerCase()} date:`;
+                selectedPlace = "Location to be decided";
 
                 localStorage.setItem(
                     "selectedVibe",
                     selectedVibe
                 );
 
-                switchScreen("screen-5");
+                localStorage.setItem(
+                    "selectedPlace",
+                    selectedPlace
+                );
+
+                const nextScreen =
+                    item.dataset.next || "screen-6";
+
+                switchScreen(nextScreen);
 
             }
         );
