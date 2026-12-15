@@ -199,7 +199,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const maxDate = new Date(tomorrow);
 
     maxDate.setDate(
-        tomorrow.getDate() + 30
+        tomorrow.getDate() + 45
     );
 
 
