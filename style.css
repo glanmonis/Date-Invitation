@@ -110,6 +110,12 @@ p {
     margin-bottom: 0;
 }
 
+.foodie-message {
+    color: #d44a74;
+    font-size: 12px !important;
+    font-style: italic;
+}
+
 /* Images & Emojis */
 .profile-pic {
     width: 100px;

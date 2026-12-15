@@ -397,6 +397,8 @@ document.addEventListener("DOMContentLoaded", () => {
             getReadyTime(selectedTime);
         document.getElementById("summary-place").textContent = selectedPlace;
         document.getElementById("summary-vibe").textContent = selectedVibe;
+        document.getElementById("foodie-message").hidden =
+            selectedVibe !== "Foodie";
         document.getElementById("summary-pickup").textContent =
             selectedPickup === "Yes" ? "Yes, please" : "No, I'll meet you there";
         document.getElementById("summary-pickup-location").textContent =
